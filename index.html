@@ -1021,8 +1021,52 @@ p.lead strong { color: var(--ink); font-weight: 500; }
   line-height: 1.6;
 }
 
-.cta-grid {
+/* Share row (Act 08) */
+.share-row {
   margin-top: var(--s-7);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+}
+.share-label {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-right: var(--s-2);
+}
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  background: transparent;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.share-btn:hover {
+  color: var(--cyan);
+  border-color: var(--cyan-dim);
+  background: rgba(94, 224, 214, 0.04);
+}
+.share-btn svg { flex-shrink: 0; }
+.share-btn .copy-done { display: none; color: var(--cyan); }
+.share-btn.copied .copy-default { display: none; }
+.share-btn.copied .copy-done { display: inline; }
+.share-btn.copied { color: var(--cyan); border-color: var(--cyan-dim); }
+.share-btn.hidden { display: none; }
+
+.cta-grid {
+  margin-top: var(--s-5);
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--s-3);
@@ -1213,9 +1257,139 @@ footer.colophon a:hover { color: var(--cyan); }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ============================================================
+   PRINT STYLESHEET — graceful Cmd+P
+   ============================================================ */
+@media print {
+  /* Force light mode for ink savings */
+  :root, body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  body { font-size: 10.5pt; line-height: 1.4; }
+
+  /* Hide all dynamic / chrome elements */
+  .scroll-progress, .dot-nav, .act-indicator, .brand-mark,
+  .cold-open-scroll, .alg-scroll-cue, .d3-hint,
+  .alg-svg-container, .d3-stage, #terminalCard,
+  .cold-open-bg, .d3-loading {
+    display: none !important;
+  }
+
+  /* Reveal everything */
+  .reveal { opacity: 1 !important; transform: none !important; }
+
+  /* Section spacing — single-page friendly */
+  section.act {
+    padding: 1.5rem 0 !important;
+    page-break-inside: avoid;
+    min-height: 0 !important;
+  }
+  .act-cold-open { min-height: 0 !important; padding: 1rem 0 !important; }
+  .act-3d, .act-algorithm { padding: 1rem 0 !important; }
+
+  /* Type adjustments for print */
+  h1.hero, h2.hero, .alg-headline, .d3-case-label, .cold-open-hook {
+    color: #000 !important;
+    font-size: 18pt !important;
+    line-height: 1.2 !important;
+    margin-bottom: 0.5rem !important;
+  }
+  h1.hero em, h2.hero em, .alg-headline em, .cold-open-hook .accent {
+    color: #006666 !important;
+  }
+  p.lead, .metric-body, .colophon-cite {
+    color: #333 !important;
+    font-size: 10.5pt !important;
+  }
+
+  /* Eyebrows: small caps style */
+  .eyebrow, .metric-name, .stat-label {
+    color: #006666 !important;
+    font-size: 8pt !important;
+  }
+
+  /* Stat cards: borderbox, light bg */
+  .stat-card, .metric-visual, .terminal-card {
+    background: #f5f7f8 !important;
+    border: 1px solid #ccc !important;
+    box-shadow: none !important;
+  }
+  .stat-card .stat-value { color: #006666 !important; }
+  .stat-card.emphasized .stat-value { color: #b03a42 !important; }
+
+  /* Show URLs after links so reader can follow them */
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8pt;
+    color: #666;
+    word-break: break-all;
+  }
+  /* But not for navigation/anchor links */
+  a[href^="#"]::after { content: ""; }
+
+  /* CTAs: simplify */
+  .cta-grid { display: flex !important; flex-direction: column !important; gap: 0.5rem !important; }
+  .cta-btn {
+    background: transparent !important;
+    border: 1px solid #ccc !important;
+    padding: 0.5rem !important;
+  }
+
+  /* Footer: ensure citation is fully visible */
+  footer.colophon {
+    border-top: 1px solid #ccc !important;
+    margin-top: 1rem !important;
+    padding-top: 1rem !important;
+    color: #333 !important;
+  }
+  footer.colophon a, .colophon-cite { color: #000 !important; }
+
+  /* Insert a print-only header on first page */
+  body::before {
+    content: "Auto-ISD · A fully automated CT-based pelvimetry pipeline · IJCARS 2026 · DOI 10.1007/s11548-026-03606-2";
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8pt;
+    color: #666;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 0.4rem;
+    margin-bottom: 1rem;
+  }
+}
 </style>
 </head>
 <body>
+
+<noscript>
+  <style>
+    /* Without JS: hide acts that need JS, show banner */
+    .scroll-progress, .dot-nav, .act-indicator { display: none !important; }
+    .act-algorithm .alg-svg-container,
+    .act-3d .d3-stage,
+    #terminalCard { display: none !important; }
+    /* Reveal-on-scroll uses class manipulation; force visible */
+    .reveal { opacity: 1 !important; transform: none !important; }
+  </style>
+  <div style="
+    position: relative;
+    background: #11151a;
+    border-bottom: 1px solid #1e242c;
+    padding: 1rem 1.5rem;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: #aab2bb;
+    letter-spacing: 0.04em;
+  ">
+    JavaScript is disabled. The 3D viewer and animated visualizations will not load.
+    The full method, validation tables, and figures are in the
+    <a href="https://doi.org/10.1007/s11548-026-03606-2" style="color: #5ee0d6;">IJCARS paper</a>.
+    Source code at
+    <a href="https://github.com/odafeng/Auto_ISD_Pelvimetry" style="color: #5ee0d6;">github.com/odafeng/Auto_ISD_Pelvimetry</a>.
+  </div>
+</noscript>
 
 <!-- Top scroll progress -->
 <div class="scroll-progress"><div class="bar" id="scrollBar"></div></div>
@@ -1579,7 +1753,28 @@ footer.colophon a:hover { color: var(--cyan); }
       </div>
     </div>
 
-    <div class="cta-grid reveal reveal-delay-2">
+    <div class="share-row reveal reveal-delay-2" id="shareRow">
+      <span class="share-label">Share this demo</span>
+      <button class="share-btn" data-action="native" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>
+        </svg>
+        Share
+      </button>
+      <button class="share-btn" data-action="copy" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        <span class="copy-default">Copy link</span>
+        <span class="copy-done">Copied ✓</span>
+      </button>
+      <a class="share-btn" href="https://twitter.com/intent/tweet?text=What%20if%20a%20CT%20scan%20could%20predict%20your%20operation%3F%20Open-source%20automated%20CT%20pelvimetry%20%E2%80%94%20interactive%20demo%20by%20%40drhuang.crs%20%E2%86%92&url=https%3A%2F%2Fauto-isd-demo.vercel.app" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        X / Twitter
+      </a>
+    </div>
+
+    <div class="cta-grid reveal reveal-delay-3">
       <a class="cta-btn" href="https://github.com/odafeng/Auto_ISD_Pelvimetry" target="_blank" rel="noopener">
         <span class="cta-eyebrow">Code</span>
         <span class="cta-title">Fork on GitHub</span>
@@ -1590,7 +1785,7 @@ footer.colophon a:hover { color: var(--cyan); }
         <span class="cta-title">Read the IJCARS paper</span>
         <span class="cta-desc">Method, validation, limitations. The full surgical-data-science argument.</span>
       </a>
-      <a class="cta-btn" href="mailto:dr.shihfeng.huang@gmail.com">
+      <a class="cta-btn" href="mailto:odafeng@hotmail.com?subject=Auto-ISD%20pelvimetry%20%E2%80%94%20collaboration">
         <span class="cta-eyebrow">Collaborate</span>
         <span class="cta-title">Email me</span>
         <span class="cta-desc">Especially if you have a CRS cohort and want surgical-difficulty signal in your CT pipeline.</span>
@@ -1624,7 +1819,7 @@ footer.colophon a:hover { color: var(--cyan); }
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 
 <script>
-const BUILD_V = '20260507g';
+const BUILD_V = '20260507h';
 
 // ============================================================
 // SMOOTH SCROLL (Lenis) + GSAP integration
@@ -2643,6 +2838,54 @@ async function initMetricsAct() {
 }
 
 // ============================================================
+// SHARE BUTTONS (Act 08)
+// ============================================================
+(function initShare() {
+  const shareUrl = 'https://auto-isd-demo.vercel.app';
+  const shareTitle = 'Auto-ISD · From CT to surgical insight';
+  const shareText = 'What if a CT scan could predict your operation? Open-source automated CT pelvimetry — IJCARS 2026.';
+
+  // Native share — only show button if browser supports navigator.share
+  const nativeBtn = document.querySelector('.share-btn[data-action="native"]');
+  if (nativeBtn) {
+    if (navigator.share) {
+      nativeBtn.addEventListener('click', async () => {
+        try {
+          await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+        } catch (err) {
+          // user dismissed; ignore
+        }
+      });
+    } else {
+      // Hide on desktop browsers without Web Share API (most desktop Chrome/Firefox)
+      nativeBtn.classList.add('hidden');
+    }
+  }
+
+  // Copy to clipboard
+  const copyBtn = document.querySelector('.share-btn[data-action="copy"]');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        copyBtn.classList.add('copied');
+        setTimeout(() => copyBtn.classList.remove('copied'), 2500);
+      } catch (err) {
+        // Fallback: select-and-copy via temp textarea
+        const ta = document.createElement('textarea');
+        ta.value = shareUrl;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); copyBtn.classList.add('copied'); setTimeout(() => copyBtn.classList.remove('copied'), 2500); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  }
+})();
+
+// ============================================================
 // BOOTSTRAP
 // ============================================================
 (async function init() {
@@ -2657,6 +2900,15 @@ async function initMetricsAct() {
   }
 })();
 </script>
+
+<!-- Vercel Web Analytics — privacy-friendly, no cookies, no PII -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+
+<!-- Vercel Speed Insights — Core Web Vitals -->
+<script defer src="/_vercel/speed-insights/script.js"></script>
 
 </body>
 </html>
