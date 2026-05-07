@@ -1,0 +1,45 @@
+{
+  "cases": [
+    {
+      "id": "Patient_005",
+      "label": "Case A",
+      "hint": "fat-rich pelvis",
+      "isd_mm": 94.4,
+      "apd_mm": 110.7,
+      "fat_occupancy": 0.75
+    },
+    {
+      "id": "Patient_011",
+      "label": "Case B",
+      "hint": "balanced",
+      "isd_mm": 110.4,
+      "apd_mm": 113.2,
+      "fat_occupancy": 0.4
+    },
+    {
+      "id": "Patient_017",
+      "label": "Case C",
+      "hint": "narrow & lean",
+      "isd_mm": 73.5,
+      "apd_mm": 127.8,
+      "fat_occupancy": 0.04
+    },
+    {
+      "id": "Patient_044",
+      "label": "Case D",
+      "hint": "deep AP",
+      "isd_mm": 100.8,
+      "apd_mm": 125.8,
+      "fat_occupancy": 0.44
+    },
+    {
+      "id": "Patient_086",
+      "label": "Case E",
+      "hint": "wide ISD",
+      "isd_mm": 108.7,
+      "apd_mm": 112.6,
+      "fat_occupancy": 0.5
+    }
+  ],
+  "default": "Patient_011"
+}

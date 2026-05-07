@@ -1,0 +1,296 @@
+{
+  "patient_id": "Patient_086",
+  "spacing": [
+    "0.79296875",
+    "0.79296875",
+    "5.0"
+  ],
+  "isd": {
+    "Status": "Success_Valley",
+    "ISD_mm": 108.68301363038397,
+    "ISD_slice": 13,
+    "pt_L": [
+      193,
+      182
+    ],
+    "pt_R": [
+      330,
+      186
+    ],
+    "midline_x": 260.89375,
+    "debug_valleys": [],
+    "debug_search_range": null
+  },
+  "apd": {
+    "APD_mm": 112.6,
+    "APD_Status": "Success",
+    "pt_P": [
+      309,
+      280
+    ],
+    "pt_S": [
+      252,
+      138
+    ]
+  },
+  "triangle": {
+    "Triangle_Area_cm2": 19.69,
+    "Triangle_Depth_mm": 36.24,
+    "Triangle_Shape_Index": 0.333,
+    "Bowel_Area_Triangle_cm2": 2.3,
+    "Bowel_Occupancy_Ratio": 0.117,
+    "pPFA_cm2": 9.93,
+    "Fat_Occupancy_Ratio": 0.504,
+    "Working_Space_cm2": 7.46,
+    "Point_C_x": 252,
+    "Point_C_y": 138
+  },
+  "trace": [
+    {
+      "z": 3,
+      "dist_mm": null,
+      "pt_L": null,
+      "pt_R": null,
+      "midline_x": null,
+      "has_sacrum": false,
+      "smooth_dist": 79.83252245783879
+    },
+    {
+      "z": 4,
+      "dist_mm": null,
+      "pt_L": null,
+      "pt_R": null,
+      "midline_x": null,
+      "has_sacrum": false,
+      "smooth_dist": 119.74878368675819
+    },
+    {
+      "z": 5,
+      "dist_mm": null,
+      "pt_L": null,
+      "pt_R": null,
+      "midline_x": null,
+      "has_sacrum": false,
+      "smooth_dist": 119.74878368675819
+    },
+    {
+      "z": 6,
+      "dist_mm": null,
+      "pt_L": null,
+      "pt_R": null,
+      "midline_x": null,
+      "has_sacrum": false,
+      "smooth_dist": 119.74878368675819
+    },
+    {
+      "z": 7,
+      "dist_mm": 119.7487836867582,
+      "pt_L": [
+        185,
+        190
+      ],
+      "pt_R": [
+        336,
+        192
+      ],
+      "midline_x": 261.7941757156959,
+      "has_sacrum": true,
+      "smooth_dist": 120.27738376177504
+    },
+    {
+      "z": 8,
+      "dist_mm": 121.33458391180875,
+      "pt_L": [
+        185,
+        190
+      ],
+      "pt_R": [
+        338,
+        188
+      ],
+      "midline_x": 261.0239661654135,
+      "has_sacrum": true,
+      "smooth_dist": 120.2878843568082
+    },
+    {
+      "z": 9,
+      "dist_mm": 119.78028547185771,
+      "pt_L": [
+        185,
+        186
+      ],
+      "pt_R": [
+        336,
+        190
+      ],
+      "midline_x": 260.0246813675905,
+      "has_sacrum": true,
+      "smooth_dist": 119.24147413674439
+    },
+    {
+      "z": 10,
+      "dist_mm": 116.60955302656667,
+      "pt_L": [
+        187,
+        186
+      ],
+      "pt_R": [
+        334,
+        190
+      ],
+      "midline_x": 258.9899373457376,
+      "has_sacrum": true,
+      "smooth_dist": 117.13801630938848
+    },
+    {
+      "z": 11,
+      "dist_mm": 115.02421042974106,
+      "pt_L": [
+        189,
+        182
+      ],
+      "pt_R": [
+        334,
+        186
+      ],
+      "midline_x": 259.1445275062296,
+      "has_sacrum": true,
+      "smooth_dist": 113.99869969178468
+    },
+    {
+      "z": 12,
+      "dist_mm": 110.3623356190463,
+      "pt_L": [
+        193,
+        179
+      ],
+      "pt_R": [
+        332,
+        186
+      ],
+      "midline_x": 259.8773018828885,
+      "has_sacrum": true,
+      "smooth_dist": 111.35651989305711
+    },
+    {
+      "z": 13,
+      "dist_mm": 108.68301363038397,
+      "pt_L": [
+        193,
+        182
+      ],
+      "pt_R": [
+        330,
+        186
+      ],
+      "midline_x": 260.89375,
+      "has_sacrum": true,
+      "smooth_dist": 110.2883967391399
+    },
+    {
+      "z": 14,
+      "dist_mm": 111.81984096798942,
+      "pt_L": [
+        191,
+        184
+      ],
+      "pt_R": [
+        332,
+        186
+      ],
+      "midline_x": 260.8262262755731,
+      "has_sacrum": true,
+      "smooth_dist": 112.88861391494108
+    },
+    {
+      "z": 15,
+      "dist_mm": 118.16298714644984,
+      "pt_L": [
+        187,
+        186
+      ],
+      "pt_R": [
+        336,
+        188
+      ],
+      "midline_x": 259.6791377601586,
+      "has_sacrum": true,
+      "smooth_dist": 117.63099478814641
+    },
+    {
+      "z": 16,
+      "dist_mm": 122.91015625,
+      "pt_L": [
+        183,
+        192
+      ],
+      "pt_R": [
+        338,
+        192
+      ],
+      "midline_x": 260.708242159008,
+      "has_sacrum": true,
+      "smooth_dist": 122.38505821548327
+    },
+    {
+      "z": 17,
+      "dist_mm": 126.08203125,
+      "pt_L": [
+        181,
+        196
+      ],
+      "pt_R": [
+        340,
+        196
+      ],
+      "midline_x": 259.5972579263068,
+      "has_sacrum": true,
+      "smooth_dist": 126.08284204886372
+    },
+    {
+      "z": 18,
+      "dist_mm": 129.2563386465912,
+      "pt_L": [
+        178,
+        200
+      ],
+      "pt_R": [
+        341,
+        201
+      ],
+      "midline_x": 261.85600945307226,
+      "has_sacrum": true,
+      "smooth_dist": 129.25788247927892
+    },
+    {
+      "z": 19,
+      "dist_mm": 132.43527754124563,
+      "pt_L": [
+        176,
+        201
+      ],
+      "pt_R": [
+        343,
+        203
+      ],
+      "midline_x": 262.8598833928907,
+      "has_sacrum": true,
+      "smooth_dist": 131.90423961828446
+    },
+    {
+      "z": 20,
+      "dist_mm": 134.0211026670166,
+      "pt_L": [
+        176,
+        207
+      ],
+      "pt_R": [
+        345,
+        205
+      ],
+      "midline_x": 261.8944293761736,
+      "has_sacrum": true,
+      "smooth_dist": 88.81879340275407
+    }
+  ]
+}
