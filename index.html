@@ -2663,8 +2663,15 @@ function bootstrap3DScene() {
   const host = document.getElementById('d3Host');
   if (!host) return;
 
-  // Renderer
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  // Renderer — wrapped in try-catch for devices where WebGL fails
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  } catch (e) {
+    console.warn('WebGL not available, skipping 3D scene:', e);
+    host.innerHTML = '<p style="color:#5ee0d6;text-align:center;padding:2em;font-size:0.9rem;">3D viewer requires WebGL support.</p>';
+    return;
+  }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(host.clientWidth, host.clientHeight);
   renderer.setClearColor(0x000000, 0); // transparent so the section bg shows
@@ -2969,7 +2976,22 @@ async function initMetricsAct() {
     ]);
   } catch (err) {
     console.error('Init error:', err);
+    // Fallback: make all content visible if JS init fails
+    document.querySelectorAll('.reveal').forEach(el => {
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    });
   }
+
+  // Safety net: if reveals haven't fired after 4s, force-show everything
+  setTimeout(() => {
+    document.querySelectorAll('.reveal').forEach(el => {
+      if (getComputedStyle(el).opacity === '0') {
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      }
+    });
+  }, 4000);
 })();
 </script>
 
