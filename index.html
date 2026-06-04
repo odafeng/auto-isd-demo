@@ -1594,7 +1594,7 @@ footer.colophon a:hover { color: var(--cyan); }
       <div class="metric-row reveal">
         <div>
           <div class="metric-name">Posterior pelvic triangle area</div>
-          <h3 class="metric-headline">The <em>floor</em> of the operative field.</h3>
+          <h3 class="metric-headline">The <em>geometry</em> of the operative field.</h3>
           <p class="metric-body">
             Triangle bounded by the bilateral ischial spines and the most anterior point of the sacrum. Captures both the transverse narrowing (ISD) and the anteroposterior depth in a single geometry.
           </p>
@@ -1602,42 +1602,17 @@ footer.colophon a:hover { color: var(--cyan); }
         </div>
         <div class="metric-visual">
           <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
-            <!-- triangle -->
-            <polygon points="50,140 270,140 160,40" fill="rgba(94,224,214,0.08)" stroke="#5ee0d6" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <!-- triangle (inverted: ISD on top, sacrum at bottom = surgeon's view) -->
+            <polygon points="50,50 270,50 160,160" fill="rgba(94,224,214,0.08)" stroke="#5ee0d6" stroke-width="1.5" stroke-dasharray="4 3"/>
             <!-- corner labels -->
-            <circle cx="50" cy="140" r="4" fill="#5ee0d6"/>
-            <circle cx="270" cy="140" r="4" fill="#5ee0d6"/>
-            <circle cx="160" cy="40" r="4" fill="#5ee0d6"/>
-            <text x="40" y="160" fill="#aab2bb" font-family="JetBrains Mono" font-size="10">ISD-L</text>
-            <text x="260" y="160" fill="#aab2bb" font-family="JetBrains Mono" font-size="10">ISD-R</text>
-            <text x="160" y="30" fill="#aab2bb" font-family="JetBrains Mono" font-size="10" text-anchor="middle">sacrum</text>
+            <circle cx="50" cy="50" r="4" fill="#5ee0d6"/>
+            <circle cx="270" cy="50" r="4" fill="#5ee0d6"/>
+            <circle cx="160" cy="160" r="4" fill="#5ee0d6"/>
+            <text x="20" y="45" fill="#aab2bb" font-family="JetBrains Mono" font-size="10">ISD-L</text>
+            <text x="275" y="45" fill="#aab2bb" font-family="JetBrains Mono" font-size="10">ISD-R</text>
+            <text x="160" y="185" fill="#aab2bb" font-family="JetBrains Mono" font-size="10" text-anchor="middle">sacrum</text>
             <!-- ISD label -->
-            <text x="160" y="135" fill="#5ee0d6" font-family="Fraunces" font-style="italic" font-size="14" text-anchor="middle">ISD</text>
-          </svg>
-        </div>
-      </div>
-
-      <div class="metric-row reveal">
-        <div>
-          <div class="metric-name">Mid-pelvic anteroposterior distance (mAPD)</div>
-          <h3 class="metric-headline">How <em>deep</em> is the corridor.</h3>
-          <p class="metric-body">
-            Measured at the same axial slice as ISD: the AP span between hip bone and sacrum near the midline. Different metric from triangle depth, captures the AP dimension complementing ISD's transverse one.
-          </p>
-          <div class="metric-spread">cohort mean <b>108.96 mm</b> · contrast-vs-noncontrast ICC <b>0.92</b></div>
-        </div>
-        <div class="metric-visual">
-          <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
-            <!-- AP measurement: vertical with end caps -->
-            <line x1="160" y1="40" x2="160" y2="160" stroke="#5ee0d6" stroke-width="2"/>
-            <line x1="148" y1="40" x2="172" y2="40" stroke="#5ee0d6" stroke-width="2"/>
-            <line x1="148" y1="160" x2="172" y2="160" stroke="#5ee0d6" stroke-width="2"/>
-            <!-- anatomy hints -->
-            <ellipse cx="160" cy="40" rx="55" ry="14" fill="rgba(170,178,187,0.1)" stroke="#6f7780" stroke-width="0.8"/>
-            <ellipse cx="160" cy="160" rx="50" ry="12" fill="rgba(170,178,187,0.1)" stroke="#6f7780" stroke-width="0.8"/>
-            <text x="160" y="30" fill="#aab2bb" font-family="JetBrains Mono" font-size="9" text-anchor="middle">hip bone</text>
-            <text x="160" y="180" fill="#aab2bb" font-family="JetBrains Mono" font-size="9" text-anchor="middle">sacrum</text>
-            <text x="180" y="103" fill="#5ee0d6" font-family="Fraunces" font-style="italic" font-size="14">mAPD</text>
+            <text x="160" y="45" fill="#5ee0d6" font-family="Fraunces" font-style="italic" font-size="14" text-anchor="middle">ISD</text>
           </svg>
         </div>
       </div>
@@ -1653,11 +1628,11 @@ footer.colophon a:hover { color: var(--cyan); }
         </div>
         <div class="metric-visual">
           <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
-            <polygon points="50,140 270,140 160,40" fill="rgba(94,224,214,0.05)" stroke="#5ee0d6" stroke-width="1.5" stroke-dasharray="4 3"/>
-            <!-- fat pattern fill -->
-            <path d="M 90 110 Q 130 95 170 105 Q 210 115 240 125 L 260 138 L 60 138 Z" fill="rgba(232,185,97,0.35)" stroke="#e8b961" stroke-width="1"/>
-            <text x="160" y="125" fill="#e8b961" font-family="Fraunces" font-style="italic" font-size="13" text-anchor="middle">pPFA</text>
-            <text x="160" y="170" fill="#aab2bb" font-family="JetBrains Mono" font-size="10" text-anchor="middle">fat occupies the triangle</text>
+            <polygon points="50,50 270,50 160,160" fill="rgba(94,224,214,0.05)" stroke="#5ee0d6" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <!-- fat pattern fill (inverted triangle) -->
+            <path d="M 100 80 Q 140 90 170 85 Q 210 80 240 70 L 260 55 L 60 55 Z" fill="rgba(232,185,97,0.35)" stroke="#e8b961" stroke-width="1"/>
+            <text x="160" y="72" fill="#e8b961" font-family="Fraunces" font-style="italic" font-size="13" text-anchor="middle">pPFA</text>
+            <text x="160" y="185" fill="#aab2bb" font-family="JetBrains Mono" font-size="10" text-anchor="middle">fat occupies the triangle</text>
           </svg>
         </div>
       </div>
@@ -1673,14 +1648,14 @@ footer.colophon a:hover { color: var(--cyan); }
         </div>
         <div class="metric-visual">
           <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
-            <polygon points="50,140 270,140 160,40" fill="rgba(94,224,214,0.05)" stroke="#5ee0d6" stroke-width="1.5" stroke-dasharray="4 3"/>
-            <path d="M 90 110 Q 130 95 170 105 Q 210 115 240 125 L 260 138 L 60 138 Z" fill="rgba(232,185,97,0.25)" stroke="#e8b961" stroke-width="0.8"/>
+            <polygon points="50,50 270,50 160,160" fill="rgba(94,224,214,0.05)" stroke="#5ee0d6" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <path d="M 100 80 Q 140 90 170 85 Q 210 80 240 70 L 260 55 L 60 55 Z" fill="rgba(232,185,97,0.25)" stroke="#e8b961" stroke-width="0.8"/>
             <!-- bowel circle -->
-            <circle cx="160" cy="80" r="22" fill="rgba(217,106,115,0.2)" stroke="#d96a73" stroke-width="1"/>
-            <text x="160" y="85" fill="#d96a73" font-family="JetBrains Mono" font-size="9" text-anchor="middle">bowel</text>
+            <circle cx="160" cy="120" r="22" fill="rgba(217,106,115,0.2)" stroke="#d96a73" stroke-width="1"/>
+            <text x="160" y="125" fill="#d96a73" font-family="JetBrains Mono" font-size="9" text-anchor="middle">bowel</text>
             <!-- residual highlight -->
-            <text x="100" y="120" fill="#5ee0d6" font-family="Fraunces" font-style="italic" font-size="12">working</text>
-            <text x="105" y="135" fill="#5ee0d6" font-family="Fraunces" font-style="italic" font-size="12">space</text>
+            <text x="100" y="100" fill="#5ee0d6" font-family="Fraunces" font-style="italic" font-size="12">working</text>
+            <text x="105" y="115" fill="#5ee0d6" font-family="Fraunces" font-style="italic" font-size="12">space</text>
           </svg>
         </div>
       </div>
